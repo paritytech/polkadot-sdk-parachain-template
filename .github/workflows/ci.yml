@@ -29,8 +29,13 @@ jobs:
 
       - name: Run clippy
         run: |
-          SKIP_PALLET_REVIVE_FIXTURES=1 SKIP_WASM_BUILD=1 cargo clippy --all-targets --all-features --locked --workspace --quiet
-        timeout-minutes: 30
+          # Default features.
+          SKIP_PALLET_REVIVE_FIXTURES=1 SKIP_WASM_BUILD=1 cargo clippy --all-targets --locked --workspace --quiet
+          # The node and the runtime with benchmarks.
+          SKIP_PALLET_REVIVE_FIXTURES=1 SKIP_WASM_BUILD=1 cargo clippy --all-targets --features runtime-benchmarks --locked --workspace --quiet
+          # `try-runtime` is a runtime-only feature.
+          SKIP_PALLET_REVIVE_FIXTURES=1 SKIP_WASM_BUILD=1 cargo clippy --all-targets --features try-runtime --locked --package parachain-template-runtime --quiet
+        timeout-minutes: 60
 
       - name: Run the tests
         run: SKIP_WASM_BUILD=1 cargo test
